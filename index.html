@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demo-лендинг салона красоты — пример работы, сделанный для портфолио. Не реальный заказчик.">
+  <title>ЛИНИЯ — студия красоты · demo-лендинг</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-badge">Демо-проект · не реальный заказчик</div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">
+        <span class="logo__mark">Л</span>
+        <span class="logo__text"><b>ЛИНИЯ</b><span>студия красоты</span></span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#services">Услуги</a>
+        <a href="#prices">Прайс</a>
+        <a href="#masters">Команда</a>
+        <a href="#contact">Запись</a>
+      </nav>
+      <a class="btn-header" href="#contact">ЗАПИСАТЬСЯ <span aria-hidden="true">↗</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__photo"><img src="assets/salon-hero.jpg" alt="" fetchpriority="high"></div>
+      <div class="hero__panel">
+        <p class="eyebrow"><span class="eyebrow__line"></span> СТУДИЯ КРАСОТЫ / НОВОСИБИРСК</p>
+        <h1 class="hero__title reveal-wipe">ВРЕМЯ<br><em>ДЛЯ СЕБЯ</em></h1>
+        <p class="hero__lead">Стрижки, уход за лицом, маникюр и spa-ритуалы. Без суеты и лишних слов — только вы и мастер, который знает своё дело.</p>
+        <a class="btn" href="#contact">ЗАПИСАТЬСЯ НА ВИЗИТ <span aria-hidden="true">→</span></a>
+        <div class="hero__side">КРАСОТА · ЗАБОТА · ВРЕМЯ</div>
+      </div>
+      <div class="hero__counter"><b>01</b><span>/ 04</span></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>СТРИЖКИ <i>✳</i> УХОД ЗА ЛИЦОМ <i>✳</i> МАНИКЮР <i>✳</i> SPA-РИТУАЛЫ <i>✳</i> СТРИЖКИ <i>✳</i> УХОД ЗА ЛИЦОМ <i>✳</i> МАНИКЮР <i>✳</i> SPA-РИТУАЛЫ <i>✳</i></span>
+        <span>СТРИЖКИ <i>✳</i> УХОД ЗА ЛИЦОМ <i>✳</i> МАНИКЮР <i>✳</i> SPA-РИТУАЛЫ <i>✳</i> СТРИЖКИ <i>✳</i> УХОД ЗА ЛИЦОМ <i>✳</i> МАНИКЮР <i>✳</i> SPA-РИТУАЛЫ <i>✳</i></span>
+      </div>
+    </div>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__num reveal-tag">01 / ВЫБЕРИТЕ СВОЮ ПРОЦЕДУРУ →</div>
+          <h2 class="reveal-wipe">ЧТО МЫ<br>ДЕЛАЕМ</h2>
+          <p>Найдите то, что нужно именно вам — от обновления образа до долгого ритуала восстановления.</p>
+        </div>
+        <div class="services__grid">
+          <article class="service reveal-slide">
+            <div class="service__num">01</div>
+            <div class="service__img"><img src="assets/salon-hair.jpg" alt="Мастер работает с волосами" loading="lazy"></div>
+            <div class="service__body"><h3>СТРИЖКА<br>И УКЛАДКА</h3><p>Форма и цвет, которые подходят именно вам. Консультация перед работой.</p><b>от 2 500 ₽</b></div>
+          </article>
+          <article class="service reveal-slide">
+            <div class="service__num">02</div>
+            <div class="service__img"><img src="assets/salon-face.jpg" alt="Уход за лицом" loading="lazy"></div>
+            <div class="service__body"><h3>УХОД<br>ЗА ЛИЦОМ</h3><p>Очищение, питание и восстановление. Средства под ваш тип кожи.</p><b>от 3 200 ₽</b></div>
+          </article>
+          <article class="service reveal-slide">
+            <div class="service__num">03</div>
+            <div class="service__img"><img src="assets/salon-nails.jpg" alt="Маникюр" loading="lazy"></div>
+            <div class="service__body"><h3>МАНИКЮР<br>И УХОД</h3><p>Аккуратная форма, ровное покрытие, внимание к каждой детали.</p><b>от 1 800 ₽</b></div>
+          </article>
+          <article class="service reveal-slide">
+            <div class="service__num">04</div>
+            <div class="service__img"><img src="assets/salon-massage.jpg" alt="Spa-ритуал" loading="lazy"></div>
+            <div class="service__body"><h3>SPA<br>И РЕЛАКС</h3><p>Тихие ритуалы, чтобы восстановить силы и вернуть баланс.</p><b>от 4 000 ₽</b></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prices" id="prices">
+      <div class="container prices__inner">
+        <div class="prices__head">
+          <div class="section-head__num section-head__num--light reveal-tag">02 / СМОТРИТЕ ЦЕНЫ →</div>
+          <h2 class="reveal-wipe">ЧЕСТНО<br>И ПРОЗРАЧНО</h2>
+          <p>Никаких скрытых доплат: цена стандартной процедуры. Точную сумму мастер назовёт на консультации.</p>
+        </div>
+        <div class="price-list">
+          <div class="price-row reveal-row"><span>Стрижка женская</span><i></i><b>2 500 ₽</b></div>
+          <div class="price-row reveal-row"><span>Окрашивание</span><i></i><b>от 4 500 ₽</b></div>
+          <div class="price-row reveal-row"><span>Уходовая процедура для лица</span><i></i><b>3 200 ₽</b></div>
+          <div class="price-row reveal-row"><span>Маникюр с покрытием</span><i></i><b>1 800 ₽</b></div>
+          <div class="price-row reveal-row"><span>Spa-ритуал для тела</span><i></i><b>4 000 ₽</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section masters" id="masters">
+      <div class="container masters__inner">
+        <figure class="founder reveal-clip">
+          <img src="assets/founder.jpg" alt="Вымышленный основатель студии" loading="lazy">
+          <figcaption><b>ОСНОВАТЕЛЬ СТУДИИ</b><span>Демо-персонаж · вымышленное лицо</span></figcaption>
+        </figure>
+        <div class="masters__content">
+          <div class="section-head__num reveal-tag">03 / ЗНАКОМЬТЕСЬ С МАСТЕРАМИ →</div>
+          <h2 class="reveal-wipe">МАСТЕРА,<br>КОТОРЫМ<br>ДОВЕРЯЮТ</h2>
+          <p>Каждый специалист проходит обучение и повышает квалификацию. Мы следим за качеством работы и за тем, чтобы вам было комфортно в кресле.</p>
+          <p>Записывайтесь к конкретному мастеру или выбирайте свободное время — поможем с выбором.</p>
+        </div>
+        <figure class="masters__photo reveal-clip"><img src="assets/salon-hair.jpg" alt="Мастер за работой" loading="lazy"></figure>
+      </div>
+      <div class="team">
+        <article class="team__card"><div class="team__photo"><img src="assets/team-1.jpg" alt="Вымышленный мастер Анна" loading="lazy"></div><div class="team__info"><b>АННА</b><span>стилист-парикмахер · 6 лет</span></div></article>
+        <article class="team__card"><div class="team__photo"><img src="assets/team-3.jpg" alt="Вымышленный мастер Мария" loading="lazy"></div><div class="team__info"><b>МАРИЯ</b><span>косметолог-эстетист · 8 лет</span></div></article>
+        <article class="team__card"><div class="team__photo"><img src="assets/team-2.jpg" alt="Вымышленный мастер Елена" loading="lazy"></div><div class="team__info"><b>ЕЛЕНА</b><span>мастер маникюра · 4 года</span></div></article>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <div class="contact__left">
+          <div class="section-head__num reveal-tag">04 / ЗАПИШИТЕСЬ СЕЙЧАС →</div>
+          <h2 class="reveal-wipe">ПРИХОДИТЕ<br>К НАМ</h2>
+          <p>Оставьте заявку — свяжемся и подберём время. Расскажите, какая процедура интересует, и если есть пожелания по мастеру.</p>
+          <div class="contact__info">
+            <div><b>АДРЕС</b><span>ул. Примерная, 12 — демо-текст</span></div>
+            <div><b>ТЕЛЕФОН</b><span>+7 (999) 000-00-00 — демо-контакт</span></div>
+            <div><b>ЧАСЫ</b><span>Ежедневно, 10:00–21:00</span></div>
+          </div>
+        </div>
+        <div class="contact__form-wrap">
+          <form class="form reveal-slide" id="requestForm" novalidate>
+            <h3>ЗАПИСАТЬСЯ НА ВИЗИТ</h3>
+            <div class="field">
+              <label for="name">ВАШЕ ИМЯ</label>
+              <input id="name" name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name" required>
+              <span class="err" data-error="name"></span>
+            </div>
+            <div class="field">
+              <label for="phone">ТЕЛЕФОН ИЛИ TELEGRAM</label>
+              <input id="phone" name="phone" type="text" placeholder="+7 (___) ___-__-__ или @username" required>
+              <span class="err" data-error="phone"></span>
+            </div>
+            <div class="field">
+              <label for="service">ПРОЦЕДУРА</label>
+              <select id="service" name="service">
+                <option>Стрижка и укладка</option>
+                <option>Уход за лицом</option>
+                <option>Маникюр</option>
+                <option>Spa и расслабление</option>
+                <option>Нужна консультация</option>
+              </select>
+            </div>
+            <label class="consent"><input type="checkbox" id="consent" required><span class="consent__box"></span><span>Согласен(на) на обработку персональных данных</span></label>
+            <span class="err" data-error="consent"></span>
+            <button class="btn btn--full" type="submit">ОТПРАВИТЬ ЗАЯВКУ <span aria-hidden="true">→</span></button>
+            <p class="form__note">Демо-форма: заявка сохраняется только в вашем браузере.</p>
+          </form>
+          <div class="success" id="success" hidden>
+            <span class="success__icon">✓</span>
+            <h3>ЗАЯВКА СОХРАНЕНА</h3>
+            <p>Это демо-лендинг, поэтому заявка никуда не ушла. В реальном проекте она приходила бы владельцу в Telegram.</p>
+            <button class="btn btn--ghost" type="button" id="reset">ЗАПОЛНИТЬ СНОВА</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a class="logo logo--footer" href="#top"><span class="logo__mark">Л</span><span class="logo__text"><b>ЛИНИЯ</b><span>студия красоты</span></span></a>
+      <p>Демо-проект для портфолио · сделано вручную на HTML/CSS/JS</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
