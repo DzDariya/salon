@@ -56,6 +56,8 @@
   const form = document.getElementById('requestForm');
   const success = document.getElementById('success');
   const reset = document.getElementById('reset');
+  const formError = document.getElementById('formError');
+  const submitBtn = form.querySelector('button[type="submit"]');
 
   function setErr(name, msg) {
     const input = form.elements[name];
@@ -64,7 +66,7 @@
     if (err) err.textContent = msg || '';
   }
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = form.elements.name.value.trim();
     const phone = form.elements.phone.value.trim();
@@ -74,20 +76,42 @@
     if (phone.length < 5) { setErr('phone', 'Укажите телефон или Telegram'); ok = false; } else setErr('phone', '');
     if (!consent) { setErr('consent', 'Нужно согласие на обработку данных'); ok = false; } else setErr('consent', '');
     if (!ok) return;
+
+    formError.hidden = true;
+    const originalLabel = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'ОТПРАВЛЯЕМ…';
+
     try {
-      const saved = JSON.parse(localStorage.getItem('salon_demo_requests') || '[]');
-      saved.push({ name, phone, service: form.elements.service.value, date: new Date().toLocaleString('ru-RU') });
-      localStorage.setItem('salon_demo_requests', JSON.stringify(saved));
-    } catch (err) {}
-    form.hidden = true;
-    success.hidden = false;
+      // Отправка через Netlify Forms (AJAX, без перезагрузки страницы)
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+      if (!response.ok) throw new Error('Netlify response ' + response.status);
+      form.hidden = true;
+      success.hidden = false;
+    } catch (err) {
+      formError.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalLabel;
+    }
   });
 
-  ['name', 'phone'].forEach((n) => form.elements[n].addEventListener('input', () => setErr(n, '')));
-  form.elements.consent.addEventListener('change', () => setErr('consent', ''));
+  ['name', 'phone'].forEach((n) => form.elements[n].addEventListener('input', () => {
+    setErr(n, '');
+    formError.hidden = true;
+  }));
+  form.elements.consent.addEventListener('change', () => {
+    setErr('consent', '');
+    formError.hidden = true;
+  });
   reset.addEventListener('click', () => {
     form.reset();
     ['name', 'phone', 'consent'].forEach(setErr);
+    formError.hidden = true;
     success.hidden = true;
     form.hidden = false;
   });

@@ -150,6 +150,7 @@ h2 { font: 800 clamp(40px, 5vw, 68px)/.98 var(--font-head); letter-spacing: -.03
 .consent__box::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; background: var(--wine); color: #fff; font-size: 12px; opacity: 0; }
 .consent input:checked + .consent__box::after { opacity: 1; }
 .form__note { font-size: 11px; color: var(--muted); text-align: center; margin: 14px 0 0; }
+.form__error { font-size: 13px; line-height: 1.5; color: var(--wine-deep); background: var(--wine-soft); border-left: 3px solid var(--wine); padding: 12px 14px; margin: 4px 0 0; }
 .success { text-align: center; padding: 36px 20px; border: 2px solid var(--ink); background: #fff; }
 .success__icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 18px; background: var(--wine); color: #fff; font-size: 26px; }
 .success h3 { font: 800 24px/1.1 var(--font-head); margin: 0 0 14px; }

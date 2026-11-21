@@ -133,7 +133,9 @@
           </div>
         </div>
         <div class="contact__form-wrap">
-          <form class="form reveal-slide" id="requestForm" novalidate>
+          <form class="form reveal-slide" id="requestForm" novalidate name="salon-zayavka" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="salon-zayavka">
+            <p hidden><label>Не заполняйте это поле: <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></p>
             <h3>ЗАПИСАТЬСЯ НА ВИЗИТ</h3>
             <div class="field">
               <label for="name">ВАШЕ ИМЯ</label>
@@ -155,15 +157,16 @@
                 <option>Нужна консультация</option>
               </select>
             </div>
-            <label class="consent"><input type="checkbox" id="consent" required><span class="consent__box"></span><span>Согласен(на) на обработку персональных данных</span></label>
+            <label class="consent"><input type="checkbox" id="consent" name="consent" required><span class="consent__box"></span><span>Согласен(на) на обработку персональных данных</span></label>
             <span class="err" data-error="consent"></span>
+            <p class="form__error" id="formError" hidden>Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз или свяжитесь с нами по телефону.</p>
             <button class="btn btn--full" type="submit">ОТПРАВИТЬ ЗАЯВКУ <span aria-hidden="true">→</span></button>
-            <p class="form__note">Демо-форма: заявка сохраняется только в вашем браузере.</p>
+            <p class="form__note">Мы свяжемся с вами, чтобы подтвердить запись.</p>
           </form>
           <div class="success" id="success" hidden>
             <span class="success__icon">✓</span>
-            <h3>ЗАЯВКА СОХРАНЕНА</h3>
-            <p>Это демо-лендинг, поэтому заявка никуда не ушла. В реальном проекте она приходила бы владельцу в Telegram.</p>
+            <h3>ЗАЯВКА ОТПРАВЛЕНА</h3>
+            <p>Спасибо! Мы получили вашу заявку и свяжемся с вами, чтобы подтвердить время визита.</p>
             <button class="btn btn--ghost" type="button" id="reset">ЗАПОЛНИТЬ СНОВА</button>
           </div>
         </div>
